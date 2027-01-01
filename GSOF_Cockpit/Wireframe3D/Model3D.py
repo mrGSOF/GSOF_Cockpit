@@ -1,4 +1,4 @@
-## Created on: 25 Dec 2024
+## Created on: 31 Dec 2026
 ## Author    : Guy Soffer
 
 import os, math
@@ -9,8 +9,28 @@ from GSOF_3dWireFrame.Lib3D import Object_WireFrame as OWF
 from GSOF_3dWireFrame.Lib3D import Object_base as OB
 from GSOF_3dWireFrame.Lib3D import Objects
 from GSOF_3dWireFrame.Lib3D import WireFrame_display as DISP
-
+from GSOF_3dWireFrame.GAL_base import Gal_base
 PI = math.pi
+
+class Gal_mock(Gal_base):
+    def __init__(self, screen, resX, resY, color=Gal_base.WHITE):
+        super().__init__(resX, resY, color)
+        self.screen = screen
+
+    def clearScreen(self, color=None) -> None:
+        fillSurface(self.screen, super().clearScreen(color))
+
+    def drawLine(self, color, p1, p2):
+        drawLine(self.screen, color, p1, p2)
+
+    def refreshdisplay(self, fps=0, cls=True):
+        return #super().refreshdisplay(fps, cls)
+
+    def wait(self):
+        return
+
+    def quit(self):
+        return
 
 class Model3D(Gauge):
     def __init__(self, screen, pos=(0, 0), size=(0, 0), bodyImage=None, world=None,
@@ -30,7 +50,7 @@ class Model3D(Gauge):
             )
             axis = (
                 OWF.Object_wireFrame(
-                    filename=os.path.join(path, "../objects/axis.json"),
+                    filename=os.path.join(path, "../objects/Axis.json"),
                     color=(10, 10, 10),
                 )
                 .translate(0, 0, 0)
@@ -38,8 +58,9 @@ class Model3D(Gauge):
             )
             world = OB.Object_container(objList=(net, axis))
         self._world = world
+        gal = Gal_mock(screen=self._dial, resX=size[0], resY=size[1], color=Gal_base.WHITE)
         self._wireframe = DISP.WireFrame(
-            self._dial, drawLine,
+            gal,
             scale=scale,
             minViewDistance=minViewDistance,
             maxViewDistance=maxViewDistance 
@@ -56,15 +77,6 @@ class Model3D(Gauge):
         self._world.translate(x=x, y=y, z=z)
 
     def draw(self, draw=True):
-        fillSurface(self._dial, 0xFFFFFF)  # WHITE)
-        # self._drawWireFrame(color=None)
+        self._wireframe.gal.clearScreen()
         self._wireframe.draw(self._world)
         super().draw(True)
-
-    def _drawWireFrame(self, color=None) -> None:
-        for line in self._world.getLines():
-            x0, y0, z0 = line.p0
-            x1, y1, z1 = line.p1
-            if color == None:
-                color = line.color
-            drawLine(self._dial, color, (x0, y0), (x1, y1))  #< Line from P0 to P1

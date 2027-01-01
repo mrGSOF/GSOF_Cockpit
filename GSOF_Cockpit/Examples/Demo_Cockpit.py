@@ -133,7 +133,7 @@ class DemoCockpit():
                                                wheelImage = imageLoad('%s/skin/SteeringWheel.png'%folder) )
         self.map = MAP.Map( self.screen, pos=map_pos, size=map_size )
 
-        axis  = Object(filename="%s/objects/axis.json"%folder, color=self.GRAY, name="Axis").setCenter(pos=(0, 0, 0), scale=10)
+        axis  = Object(filename="%s/objects/Axis.json"%folder, color=self.GRAY, name="Axis").setCenter(pos=(0, 0, 0), scale=10)
         plane = Object(filename="%s/objects/F16.stl"%folder, color=self.BLUE, name="F16").setCenter(method="arithCenter")
         world = Assembly(objects=(axis, plane))
 

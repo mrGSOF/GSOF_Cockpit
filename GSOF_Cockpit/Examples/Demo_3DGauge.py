@@ -46,7 +46,7 @@ net = (
     .setOrigin()
 )
 axis = (
-    Object(filename="%s/objects/axis.json" % path, color=(10, 10, 10))
+    Object(filename="%s/objects/Axis.json" % path, color=(10, 10, 10))
     .translate(0, 0, 0)
     .scale(1.5)
     .setOrigin()

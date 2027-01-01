@@ -64,7 +64,7 @@ class DemoCockpit():
         self.background = Text( screen=self.screen, pos=pos, size=background_size, color=colorBG, name='' )
         PI = math.pi
         ground = Object(obj=Objects.net(25,25), color=(0,100,0)).rotate(x=PI/2, y=0, z=0).translate(-1000, -2000, -1000).setOrigin()
-        axis   = Object(filename="%s/objects/axis.json"%folder, color=(10,10,10 )).setCenter(scale=60)
+        axis   = Object(filename="%s/objects/Axis.json"%folder, color=(10,10,10 )).setCenter(scale=60)
         c172   = Object(filename="%s/objects/c172.stl"%folder, color=( 0, 0,255), name="C172")
         c172.setCenter( rotate=(-PI/2,0,0), scale=3.5, method="arithCenter")
         self.plane = Assembly(objects=(axis, c172), name="Plane")
